@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script src="coi-serviceworker.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>EverPlay</title>
+<meta name="author" content="Unril">
+<meta name="application-name" content="EverPlay">
+<meta name="apple-mobile-web-app-title" content="EverPlay">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="site-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style_v=2.0.3.css">
+<script src="config_v=2.0.3.js" defer></script>
+<script src="pako.min.js" defer></script>
+<script src="crawl_v=2.0.3.js" defer></script>
+<script src="save-manager_v=2.0.3.js" defer></script>
+<script src="app_v=2.0.3.js" defer></script>
+<script src="engine-launch_v=2.0.3.js" defer></script>
+</head>
+<body>
+
+<header class="TFHeader" id="site-header">
+<button type="button" id="header-home" aria-label="Team Forever"><img src="TeamForeverLogo.png" alt="Team Forever"></button>
+</header>
+
+<main id="launcher">
+
+<section id="select" class="screen page" aria-label="Select game" inert>
+<div class="footage" aria-hidden="true"><div class="row s1f "><div class="track"><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-03.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-03.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""></div></div><div class="row s2a rev"><div class="track"><img src="s2a-03.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-07.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-07.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""></div></div><div class="row s1f "><div class="track"><img src="s1f-06.webp" alt=""><img src="s1f-07.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-11.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-07.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-11.webp" alt=""><img src="s1f-00.webp" alt=""></div></div></div>
+<div class="stage">
+<div class="title-box"><h1>SELECT GAME</h1></div>
+<div class="tiles" role="group" aria-label="Games">
+<button class="tile blue selected" data-game="s1f" aria-label="Sonic 1 Forever"><img class="game-art" src="Icon-S1F.webp" alt="" aria-hidden="true"><img class="game-logo" src="S1F_Logo.png" alt=""><span class="game-name">Sonic 1 Forever</span></button>
+<button class="tile gold" data-game="s2a" aria-label="Sonic 2 Absolute"><img class="game-art" src="Icon-S2A.webp" alt="" aria-hidden="true"><img class="game-logo" src="S2A_Logo.png" alt=""><span class="game-name">Sonic 2 Absolute</span></button>
+</div>
+</div>
+<footer><p>Unofficial fan-made web port. Not affiliated with SEGA or Team Forever.</p></footer>
+</section>
+
+<section id="setup" class="screen setup-screen blue" aria-label="Add game files" inert>
+<div class="popup" role="group" aria-labelledby="popup-title">
+<div class="setup-brand"><img id="setup-art" class="game-art" alt=""><img id="setup-logo" class="chosen-logo" alt=""><h2 id="setup-name" class="game-name"></h2></div>
+<h2 id="popup-title" class="popup-title">Add your game files</h2>
+<p class="popup-lead">Upload your game data with <b>APK/RSDK</b>, plus the <b>game&#8217;s setup EXE</b> from Team Forever (not a ZIP or MSI).</p>
+<div class="setup-actions" role="group" aria-label="Choose your game files">
+<div class="popup-step"><span class="step-tag">1 · Game data</span>
+<div class="setup-apk-group">
+<button type="button" class="setup-button" id="setup-apk" aria-label="Upload APK or Data.RSDK"><svg class="setup-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v3h12v14H2zm3 3v7h14v-4H8V7z" fill="currentColor" fill-rule="evenodd"/></svg><span>UPLOAD APK/RSDK</span></button>
+</div></div>
+<div class="popup-step"><span class="step-tag">2 · Game setup EXE</span>
+<button type="button" class="setup-button setup-installer" id="setup-installer" aria-label="Upload the game setup EXE"><svg class="setup-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v3h12v14H2zm3 3v7h14v-4H8V7z" fill="currentColor" fill-rule="evenodd"/></svg><span>UPLOAD GAME SETUP EXE</span></button>
+</div>
+<p id="setup-status" role="status" aria-live="polite" hidden></p>
+<button type="button" class="setup-link" id="setup-why">Why do I need to upload files?</button>
+</div>
+</div>
+<input id="setup-apk-file" type="file" accept=".apk,.rsdk,.xmf" hidden>
+<input id="setup-installer-file" type="file" accept=".exe" hidden>
+<input id="setup-pack-file" type="file" accept=".exe" hidden>
+<dialog id="setup-why-dialog"><h2>Why do I need to upload files?</h2><p id="setup-why-distribution">Redistributing copyrighted game files without permission can be illegal. To respect SEGA's rights and Team Forever's work, this website does not distribute or automatically download the game files.</p><p id="setup-why-files">You must provide your own legally obtained APK or Data.RSDK file and the matching Team Forever game files. Files are processed locally in your browser.</p><p id="setup-installer-info">Step 2 needs the game&#8217;s own setup EXE from Team Forever, and only .exe files are accepted (no ZIP or MSI). Its file name must contain SonicForever for Sonic 1 Forever or Sonic2Absolute for Sonic 2 Absolute. The browser extracts the game files locally without running the installer.</p><form method="dialog"><button class="setup-dialog-button" autofocus>CLOSE</button></form></dialog>
+</section>
+
+<section id="game" class="screen page boot-screen blue" aria-label="Game launch" inert>
+<div class="footage" aria-hidden="true"><div class="row s1f "><div class="track"><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-03.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-03.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""></div></div><div class="row s1f rev"><div class="track"><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-07.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-07.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""></div></div><div class="row s1f "><div class="track"><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-11.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-11.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""></div></div><div class="row s2a "><div class="track"><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""></div></div><div class="row s2a rev"><div class="track"><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-07.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-07.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""></div></div><div class="row s2a "><div class="track"><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""></div></div></div>
+<div class="stage launch-panel">
+<button id="game-back" class="game-back" type="button" aria-label="Back to game list"><span aria-hidden="true">&#8249;</span> BACK</button>
+<div class="launch-brand"><img id="chosen-art" class="game-art" src="Icon-S1F.webp" alt=""><img id="chosen-logo" class="chosen-logo" src="S1F_Logo.png" alt=""><h2 id="chosen-name" class="game-name">Sonic 1 Forever</h2></div>
+<div class="boot-actions" role="group" aria-label="Game controls">
+<button id="upload-button" class="boot-button" type="button" aria-label="Upload mods">UPLOAD MODS</button>
+<button id="play-button" class="boot-button selected" type="button" aria-label="Play">PLAY</button>
+</div>
+<input id="mod-input" type="file" accept=".zip,application/zip" multiple hidden>
+<div class="mod-panel" aria-label="Uploaded mods"><div class="mod-head"><span class="mod-title">MODS</span><span class="mod-tools" id="mod-tools" hidden><span id="mod-count"></span><button type="button" class="mod-bulk" id="mods-enable-all">ENABLE ALL</button><button type="button" class="mod-bulk" id="mods-disable-all">DISABLE ALL</button></span></div><p id="empty-mods">No mods yet.<br><small>Tap UPLOAD MODS to add a ZIP.</small></p><ul id="mod-list"></ul></div>
+<div class="save-actions" role="group" aria-label="Save data"><button id="import-save" type="button">IMPORT SAVE</button><button id="export-save" type="button">EXPORT SAVE</button></div>
+<input id="save-input" type="file" accept=".zip,.bin,application/zip,application/octet-stream" hidden>
+<p id="boot-status" role="status" aria-live="polite"></p>
+<button id="change-game-files" class="change-game-files" type="button"><svg class="change-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor"/></svg><span>Change game files</span></button>
+</div>
+<footer><p>Unofficial fan-made web port. Not affiliated with SEGA or Team Forever.</p></footer>
+</section>
+
+<section id="loading" class="screen page boot-screen blue" aria-label="Preparing game" inert>
+<div class="footage" aria-hidden="true"><div class="row s1f "><div class="track"><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-03.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-03.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""></div></div><div class="row s1f rev"><div class="track"><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-07.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-04.webp" alt=""><img src="s1f-05.webp" alt=""><img src="s1f-06.webp" alt=""><img src="s1f-07.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""></div></div><div class="row s1f "><div class="track"><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-11.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""><img src="s1f-08.webp" alt=""><img src="s1f-09.webp" alt=""><img src="s1f-10.webp" alt=""><img src="s1f-11.webp" alt=""><img src="s1f-00.webp" alt=""><img src="s1f-01.webp" alt=""><img src="s1f-02.webp" alt=""></div></div><div class="row s2a "><div class="track"><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""></div></div><div class="row s2a rev"><div class="track"><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-07.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""><img src="s2a-04.webp" alt=""><img src="s2a-05.webp" alt=""><img src="s2a-06.webp" alt=""><img src="s2a-07.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""></div></div><div class="row s2a "><div class="track"><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""><img src="s2a-08.webp" alt=""><img src="s2a-09.webp" alt=""><img src="s2a-10.webp" alt=""><img src="s2a-00.webp" alt=""><img src="s2a-01.webp" alt=""><img src="s2a-02.webp" alt=""><img src="s2a-03.webp" alt=""></div></div></div>
+<div class="stage launch-panel crawl-panel">
+<div class="launch-brand"><img id="crawl-art" class="game-art" src="Icon-S1F.webp" alt=""><img id="crawl-logo" class="chosen-logo" src="S1F_Logo.png" alt=""><h2 id="crawl-name" class="game-name"></h2></div>
+<div class="crawl-progress"><h2 id="crawl-stage" role="status" aria-live="polite">CHECKING GAME FILES...</h2><div class="crawl-track" id="crawl-track" role="progressbar" aria-label="Current step"><div id="crawl-fill"></div></div><p id="crawl-count"></p><p id="crawl-detail"></p></div>
+<div class="crawl-actions"><button id="crawl-cancel" class="crawl-button" type="button">CANCEL</button><button id="crawl-retry" class="crawl-button" type="button" hidden>RETRY</button></div>
+</div>
+<footer><p>Unofficial fan-made web port. Not affiliated with SEGA or Team Forever.</p></footer>
+</section>
+
+<section id="player" class="screen" aria-label="Playing game" inert><div id="engine-host"></div></section>
+
+</main>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title"></h2><div id="confirm-body"></div><div class="confirm-actions"><button type="submit" class="confirm-no" value="no">CANCEL</button><button type="submit" class="confirm-yes" value="yes">CONTINUE</button></div></form></dialog>
+
+</body>
+</html>
