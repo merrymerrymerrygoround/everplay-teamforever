@@ -2,14 +2,6 @@
     const host = document.querySelector('#engine-host');
     let frame = null;
 
-    const fadeOut = done => {
-        const veil = document.createElement('div');
-        veil.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:#000;opacity:0;pointer-events:all;transition:opacity 260ms linear';
-        document.body.appendChild(veil);
-        requestAnimationFrame(() => requestAnimationFrame(() => { veil.style.opacity = '1'; }));
-        setTimeout(done, 300);
-    };
-
     const reload = id => {
         try { sessionStorage.setItem('tf-resume', id); } catch {}
         const next = new URL(location.href);
@@ -84,7 +76,6 @@
             let finished = false;
             let loads = 0;
             let watchdog = 0;
-            let leaving = false;
             const child = document.createElement('iframe');
             frame = child;
             child.title = 'Game';
@@ -103,21 +94,17 @@
                 if (frame === child) frame = null;
             };
             const abort = () => { remove(); reject(new DOMException('Cancelled', 'AbortError')); };
-            const leave = () => {
-                leaving = true;
-                clearInterval(watchdog);
-                try { child.contentWindow.tfRelease?.(); } catch {}
-                fadeOut(() => { remove(); reload(data.id); });
-            };
             const fail = detail => {
-                if (finished || leaving) return;
-                if (!ready) { remove(); reject(new Error(detail)); }
-                else leave();
+                if (finished) return;
+                remove();
+                if (!ready) reject(new Error(detail));
+                else reload(data.id);
             };
             const exit = () => {
-                if (finished || leaving) return;
-                if (ready) { leave(); return; }
+                if (finished) return;
+                const wasReady = ready;
                 remove();
+                if (wasReady) { reload(data.id); return; }
                 reject(new Error('The game closed before it finished loading.'));
                 window.crawl.close();
             };
