@@ -60,6 +60,22 @@ async function start() {
     if (current !== 'boot' || busy) return;
     busy = true;
     await restoreMods();
+    const index = takeResume();
+    if (index >= 0) {
+        const veil = document.createElement('div');
+        veil.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:#000;opacity:1;pointer-events:none;transition:opacity 420ms linear';
+        document.body.appendChild(veil);
+        const lift = () => {
+            requestAnimationFrame(() => requestAnimationFrame(() => { veil.style.opacity = '0'; }));
+            setTimeout(() => veil.remove(), 600);
+        };
+        const failsafe = setTimeout(lift, 8000);
+        current = 'select';
+        busy = false;
+        try { await launch(index); }
+        finally { clearTimeout(failsafe); lift(); }
+        return;
+    }
     show('select');
     select(0, true);
     busy = false;
@@ -635,16 +651,15 @@ function pollGamepad() {
     window.portSetup = {enter, action};
 })();
 
-function resume() {
+function takeResume() {
     let id = null;
     try {
         id = sessionStorage.getItem('tf-resume');
         sessionStorage.removeItem('tf-resume');
     } catch {}
-    const index = tiles.findIndex(tile => tile.dataset.game === id);
-    if (index >= 0) launch(index);
+    return tiles.findIndex(tile => tile.dataset.game === id);
 }
 
 select(0);
 requestAnimationFrame(pollGamepad);
-start().then(resume);
+start();
