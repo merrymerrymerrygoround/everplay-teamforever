@@ -72,7 +72,10 @@ async function start() {
         const failsafe = setTimeout(lift, 8000);
         current = 'select';
         busy = false;
-        try { await launch(index); }
+        try {
+            await new Promise(resolve => setTimeout(resolve, 700));
+            await launch(index);
+        }
         finally { clearTimeout(failsafe); lift(); }
         return;
     }

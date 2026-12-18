@@ -106,6 +106,7 @@
             const leave = () => {
                 leaving = true;
                 clearInterval(watchdog);
+                try { child.contentWindow.tfRelease?.(); } catch {}
                 fadeOut(() => { remove(); reload(data.id); });
             };
             const fail = detail => {
