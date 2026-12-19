@@ -4,9 +4,7 @@
 
     const reload = id => {
         try { sessionStorage.setItem('tf-resume', id); } catch {}
-        const next = new URL(location.href);
-        next.hash = '';
-        location.replace(next.href);
+        location.reload();
     };
 
     window.addEventListener('pagehide', () => {
