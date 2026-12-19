@@ -313,8 +313,8 @@
                 }
             }
         } else if (type === 'installer' || type === 'pack' || type === 'default') {
-            const installer = /\.(exe|msi)$/i.test(file.name);
-            if (!/\.zip$/i.test(file.name) && (!installer || !window.launcherConfig.allowInstaller)) throw new Error('Select a Team Forever ZIP or an enabled EXE/MSI installer.');
+            const installer = /\.(exe|msi|apk)$/i.test(file.name);
+            if (!/\.zip$/i.test(file.name) && (!installer || !window.launcherConfig.allowInstaller)) throw new Error('Select a Team Forever ZIP or an enabled EXE/MSI/APK installer.');
             const bytes = installer ? await unpackInstaller(id, file, onProgress) : new Uint8Array(await file.arrayBuffer());
             if (!bytes.length || bytes.length > limit) throw new Error('Extracted game archive exceeds the size limit.');
             onProgress?.('Checking extracted game files...');

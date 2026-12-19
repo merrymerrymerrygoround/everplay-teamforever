@@ -504,8 +504,8 @@ function pollGamepad() {
     async function importFile(type, file) {
         if (working || checking || !file) return;
         if (type === 'installer' || type === 'pack') {
-            if (!/\.exe$/i.test(file.name)) {
-                message(`Only the game's setup .exe is accepted. ZIP and MSI files can't be used.`, true);
+            if (!/\.(exe|apk)$/i.test(file.name)) {
+                message(`Only the game's setup EXE or APK is accepted. ZIP and MSI files can't be used.`, true);
                 focus($('installer'));
                 return;
             }
@@ -513,7 +513,7 @@ function pollGamepad() {
         if ((type === 'installer' || type === 'pack') && requiredName[gameId]) {
             const squash = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
             if (!squash(file.name).includes(squash(requiredName[gameId]))) {
-                message(`Wrong file for ${config.games[gameId].name}. Select its setup EXE; the file name must contain "${requiredName[gameId]}".`, true);
+                message(`Wrong file for ${config.games[gameId].name}. Select its setup EXE or APK; the file name must contain "${requiredName[gameId]}".`, true);
                 focus($('installer'));
                 return;
             }

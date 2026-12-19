@@ -44,23 +44,23 @@
 <div class="popup" role="group" aria-labelledby="popup-title">
 <div class="setup-brand"><img id="setup-art" class="game-art" alt=""><img id="setup-logo" class="chosen-logo" alt=""><h2 id="setup-name" class="game-name"></h2></div>
 <h2 id="popup-title" class="popup-title">Add your game files</h2>
-<p class="popup-lead">Upload your game data with <b>APK/RSDK</b>, plus the <b>game&#8217;s setup EXE</b> from Team Forever (not a ZIP or MSI).</p>
+<p class="popup-lead">Upload your game data with <b>APK/RSDK</b>, plus the <b>game&#8217;s setup EXE or APK</b> from Team Forever (not a ZIP or MSI).</p>
 <div class="setup-actions" role="group" aria-label="Choose your game files">
 <div class="popup-step"><span class="step-tag">1 · Game data</span>
 <div class="setup-apk-group">
 <button type="button" class="setup-button" id="setup-apk" aria-label="Upload APK or Data.RSDK"><svg class="setup-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v3h12v14H2zm3 3v7h14v-4H8V7z" fill="currentColor" fill-rule="evenodd"/></svg><span>UPLOAD APK/RSDK</span></button>
 </div></div>
-<div class="popup-step"><span class="step-tag">2 · Game setup EXE</span>
-<button type="button" class="setup-button setup-installer" id="setup-installer" aria-label="Upload the game setup EXE"><svg class="setup-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v3h12v14H2zm3 3v7h14v-4H8V7z" fill="currentColor" fill-rule="evenodd"/></svg><span>UPLOAD GAME SETUP EXE</span></button>
+<div class="popup-step"><span class="step-tag">2 · Game setup EXE/APK</span>
+<button type="button" class="setup-button setup-installer" id="setup-installer" aria-label="Upload the game setup EXE or APK"><svg class="setup-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v3h12v14H2zm3 3v7h14v-4H8V7z" fill="currentColor" fill-rule="evenodd"/></svg><span>UPLOAD GAME SETUP EXE/APK</span></button>
 </div>
 <p id="setup-status" role="status" aria-live="polite" hidden></p>
 <button type="button" class="setup-link" id="setup-why">Why do I need to upload files?</button>
 </div>
 </div>
 <input id="setup-apk-file" type="file" accept=".apk,.rsdk,.xmf" hidden>
-<input id="setup-installer-file" type="file" accept=".exe" hidden>
-<input id="setup-pack-file" type="file" accept=".exe" hidden>
-<dialog id="setup-why-dialog"><h2>Why do I need to upload files?</h2><p id="setup-why-distribution">Redistributing copyrighted game files without permission can be illegal. To respect SEGA's rights and Team Forever's work, this website does not distribute or automatically download the game files.</p><p id="setup-why-files">You must provide your own legally obtained APK or Data.RSDK file and the matching Team Forever game files. Files are processed locally in your browser.</p><p id="setup-installer-info">Step 2 needs the game&#8217;s own setup EXE from Team Forever, and only .exe files are accepted (no ZIP or MSI). Its file name must contain SonicForever for Sonic 1 Forever or Sonic2Absolute for Sonic 2 Absolute. The browser extracts the game files locally without running the installer.</p><form method="dialog"><button class="setup-dialog-button" autofocus>CLOSE</button></form></dialog>
+<input id="setup-installer-file" type="file" accept=".exe,.apk" hidden>
+<input id="setup-pack-file" type="file" accept=".exe,.apk" hidden>
+<dialog id="setup-why-dialog"><h2>Why do I need to upload files?</h2><p id="setup-why-distribution">Redistributing copyrighted game files without permission can be illegal. To respect SEGA's rights and Team Forever's work, this website does not distribute or automatically download the game files.</p><p id="setup-why-files">You must provide your own legally obtained APK or Data.RSDK file and the matching Team Forever game files. Files are processed locally in your browser.</p><p id="setup-installer-info">Step 2 needs the game&#8217;s own setup EXE or APK from Team Forever. The browser extracts the game files locally without running the installer.</p><form method="dialog"><button class="setup-dialog-button" autofocus>CLOSE</button></form></dialog>
 </section>
 
 <section id="game" class="screen page boot-screen blue" aria-label="Game launch" inert>

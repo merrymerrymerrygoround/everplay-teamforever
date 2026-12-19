@@ -268,12 +268,12 @@ let rounds = 0;
 async function findGame(blob, id, depth = 0, names = new Map()) {
     if (depth > 4 || ++rounds > 12 || !blob.size || blob.size > limit || (remaining -= blob.size) < 0) throw new Error('Installer nesting or extraction limit reached.');
     const magic = await header(blob);
-    if (isZip(magic)) { if (await gameZip(blob)) return blob; throw new Error('ZIP does not contain Team Forever game files.'); }
+    if (isZip(magic)) { if (await gameZip(blob)) return blob; if (depth) throw new Error('ZIP does not contain Team Forever game files.'); }
     if (isExe(magic)) {
         const nested = await electronArchive(blob);
         if (nested) return findGame(nested, id, depth+1);
     }
-    const extension = is7z(magic) ? '7z' : isCab(magic) ? 'cab' : isCompound(magic) ? 'msi' : isExe(magic) ? 'exe' : null;
+    const extension = isZip(magic) ? 'zip' : is7z(magic) ? '7z' : isCab(magic) ? 'cab' : isCompound(magic) ? 'msi' : isExe(magic) ? 'exe' : null;
     if (!extension) throw new Error('Not a supported Windows installer archive.');
     say(extension === 'msi' ? 'Reading MSI package...' : extension === 'cab' ? 'Extracting embedded cabinet...' : 'Reading installer contents...');
     const entries = await list(blob, extension);
