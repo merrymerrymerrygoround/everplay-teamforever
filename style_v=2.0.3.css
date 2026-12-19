@@ -279,3 +279,4 @@ footer{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,e
   .popup .setup-button{min-height:48px}
   .popup-lead{font-size:14px}
 }
+body.lean .screen:not(.visible){display:none}

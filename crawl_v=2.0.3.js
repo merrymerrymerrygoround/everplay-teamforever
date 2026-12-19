@@ -343,11 +343,11 @@
         $('crawl-cancel').textContent = 'CANCEL';
         try {
             progress(s, 'CHECKING GAME FILES...');
-            const files = await getSources(s.id);
+            let files = await getSources(s.id);
             ensure(s);
             if (!files.data || !files.payload) throw new Error('Game files missing. Go back and complete setup.');
-            const data = original(files.data);
-            const pack = files.payload;
+            let data = original(files.data);
+            let pack = files.payload;
             payloadEntries(pack, s.id);
             progress(s, 'CHECKING UPLOADED MODS...');
             const localMods = [];
@@ -359,6 +359,8 @@
                 ensure(s);
             }
             prepared = {id: s.id, version: s.game.version, data, payload: pack, payloadHash: files.hash, mods: localMods};
+            files = pack = data = null;
+            if (persisted.has(s.id)) imported.delete(s.id);
             progress(s, 'LOADING ENGINE...');
             await window.launchPrepared(prepared, s.controller.signal, title => progress(s, title));
             ensure(s);

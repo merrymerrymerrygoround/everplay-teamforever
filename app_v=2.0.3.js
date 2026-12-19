@@ -28,6 +28,7 @@ let storageQueue = Promise.resolve();
 let current = 'boot';
 let selected = 0;
 let busy = false;
+let leanTimer = 0;
 let previousPad = [];
 let activePad = null;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -47,6 +48,9 @@ function show(id) {
         screen.inert = !active;
         screen.setAttribute('aria-hidden', String(!active));
     }
+    clearTimeout(leanTimer);
+    if (id === 'loading' || id === 'player') leanTimer = setTimeout(() => document.body.classList.add('lean'), fadeTime() + 80);
+    else document.body.classList.remove('lean');
 }
 function select(index, focus = false) {
     selected = (index + tiles.length) % tiles.length;

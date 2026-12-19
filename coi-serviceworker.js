@@ -1,5 +1,5 @@
 if (typeof window === 'undefined') {
-    const CACHE = 'everplay-2.0.4';
+    const CACHE = 'everplay-2.0.5';
     const ASSETS = [
         './',
         'engine.html?v=2.0.3',
