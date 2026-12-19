@@ -6,6 +6,43 @@
     let context, ready = false, disposed = false, nextTime = 0, pending = [], pendingFrames = 0;
     let native = null, framesReceived = 0, nonSilentFrames = 0, peak = 0, scheduledBuffers = 0, underruns = 0;
     const nodes = new Set();
+    let silent = null, silentUrl = null;
+    function session() {
+        try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (error) { record(error); }
+    }
+    function silentSource() {
+        if (silentUrl) return silentUrl;
+        const rate = 8000, frames = 4000, bytes = new ArrayBuffer(44 + frames * 2), view = new DataView(bytes);
+        const text = (offset, value) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)); };
+        text(0, 'RIFF'); view.setUint32(4, 36 + frames * 2, true); text(8, 'WAVE'); text(12, 'fmt ');
+        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+        view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+        text(36, 'data'); view.setUint32(40, frames * 2, true);
+        for (let i = 0; i < frames; i++) view.setInt16(44 + i * 2, i % 2 ? 1 : -1, true);
+        silentUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/wav'}));
+        return silentUrl;
+    }
+    function keepMediaChannel() {
+        session();
+        try {
+            if (!silent) {
+                silent = document.createElement('audio');
+                silent.setAttribute('x-webkit-airplay', 'deny');
+                silent.setAttribute('playsinline', '');
+                silent.preload = 'auto';
+                silent.loop = true;
+                silent.src = silentSource();
+            }
+            if (silent.paused) {
+                const result = silent.play();
+                if (result && result.catch) result.catch(() => {});
+            }
+        } catch (error) { record(error); }
+    }
+    function releaseMediaChannel() {
+        try { if (silent) { silent.pause(); silent.removeAttribute('src'); silent.load(); silent = null; } } catch {}
+        if (silentUrl) { try { URL.revokeObjectURL(silentUrl); } catch {} silentUrl = null; }
+    }
     const blocked = () => context && (context.state === 'suspended' || context.state === 'interrupted');
     function record(error) {
         const message = String(error?.message || error);
@@ -25,6 +62,7 @@
     }
     function prepare() {
         if (context || disposed) return;
+        session();
         try {
             if (!Audio) throw new Error('Web Audio is not supported by this browser.');
             context = new Audio();
@@ -36,6 +74,7 @@
         update();
     }
     function unlock() {
+        keepMediaChannel();
         prepare();
         if (!blocked()) return;
         try { Promise.resolve(context.resume()).then(update, record); }
@@ -88,18 +127,25 @@
     function stop() {
         disposed = true;
         clearPending();
+        releaseMediaChannel();
         if (context && context.state !== 'closed') context.close().catch(record);
     }
     for (const type of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown']) {
         document.addEventListener(type, event => { if (event.isTrusted && !disposed) unlock(); }, {capture:true, passive:true});
     }
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible' || disposed) return;
+        session();
+        if (silent && silent.paused) { try { const result = silent.play(); if (result && result.catch) result.catch(() => {}); } catch {} }
+        if (blocked()) { try { Promise.resolve(context.resume()).then(update, () => {}); } catch {} }
+    });
     window.addEventListener('pagehide', stop);
     window.TFAudio = {
         prepare, push, stop, record,
         report(value) { native = value; },
         ready() { ready = true; prepare(); unlock(); update(); },
         status() {
-            return {backend:'RSDK PCM / Web Audio', context:context?.state || 'unavailable', deviceSampleRate:context?.sampleRate || null, mixerSampleRate:sampleRate, framesReceived, nonSilentFrames, peak, scheduledBuffers, underruns, native, errors:[...errors], userAgent:navigator.userAgent};
+            return {backend:'RSDK PCM / Web Audio', audioSession:navigator.audioSession ? navigator.audioSession.type : null, silentTag:silent ? !silent.paused : false, context:context?.state || 'unavailable', deviceSampleRate:context?.sampleRate || null, mixerSampleRate:sampleRate, framesReceived, nonSilentFrames, peak, scheduledBuffers, underruns, native, errors:[...errors], userAgent:navigator.userAgent};
         }
     };
     document.addEventListener('keydown', event => {
